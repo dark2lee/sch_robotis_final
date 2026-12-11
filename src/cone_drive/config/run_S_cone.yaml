@@ -1,0 +1,23 @@
+cone_drive:
+  ros__parameters:
+    # ROS topics
+    scan_topic: "/scan"
+    cmd_vel_topic: "/cmd_vel"
+
+    # Front LiDAR ROI: +90 deg (left) to -90 deg (right), max range 50 cm (0.50 m)
+    max_range_m: 0.50
+    min_range_m: 0.12
+    front_min_deg: -90.0
+    front_max_deg: 90.0
+
+    # Stop if no scan is received for more than 0.5 s
+    scan_timeout_sec: 0.50
+    watchdog_period_ms: 50
+
+    # TurtleBot3 motion & steering gains
+    linear_speed: 0.10
+    min_linear_speed: 0.04
+    slow_down_range_m: 0.30
+    kp_angular: 2.5
+    max_angular_speed: 1.2
+    diff_deadband_m: 0.02
