@@ -14,10 +14,19 @@ cone_drive:
     scan_timeout_sec: 0.50
     watchdog_period_ms: 50
 
-    # TurtleBot3 motion & steering gains
+    # Auto-stop when front 49 cm stays clear after passing cones
+    finish_clear_timeout_sec: 2.5
+    min_cone_scans_to_arm: 15
+
+    # Initial distance-difference steering + <= 45 cm cone position estimation
     linear_speed: 0.10
-    min_linear_speed: 0.04
-    slow_down_range_m: 0.30
-    kp_angular: 2.5
-    max_angular_speed: 1.2
-    diff_deadband_m: 0.02
+    min_linear_speed: 0.06
+    slow_down_range_m: 0.34
+    kp_angular: 1.8
+    max_angular_speed: 0.72
+    diff_deadband_m: 0.01
+    cone_detect_range_m: 0.45
+    cone_cluster_gap_m: 0.08
+    cone_avoid_max_deg: 65.0
+    kp_cone_avoid: 0.95
+    steering_alpha: 0.55
